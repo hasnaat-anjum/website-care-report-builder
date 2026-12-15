@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Care Report Builder — monthly care-plan reports clients actually read</title>
+<meta name="description" content="Free, offline tool for freelancers and small agencies: log website maintenance work per client site and generate a polished monthly care report. Any platform, unlimited sites, no account.">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="app-header">
+  <h1>🛡️ Website Care Report Builder</h1>
+  <p class="tagline">Log the maintenance work you do for each client site, then send a polished monthly report that proves your care plan is worth it. Free, offline, no account — your data never leaves this browser.</p>
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="dashboard" role="tab">Dashboard</button>
+    <button class="tab-btn" data-tab="sites" role="tab">Sites</button>
+    <button class="tab-btn" data-tab="worklog" role="tab">Work log</button>
+    <button class="tab-btn" data-tab="metrics" role="tab">Monthly metrics</button>
+    <button class="tab-btn" data-tab="report" role="tab">Report builder</button>
+    <button class="tab-btn" data-tab="data" role="tab">Data &amp; settings</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============================ DASHBOARD ============================ -->
+  <section id="tab-dashboard" class="tab-panel active">
+    <h2>Dashboard</h2>
+    <div id="dash-stats" class="stats"></div>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Needs attention</h3>
+        <div id="dash-alerts"></div>
+      </div>
+      <div class="card">
+        <h3>Renewals in the next 45 days</h3>
+        <div id="dash-renewals"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Your care-plan sites</h3>
+      <div id="dash-sites"></div>
+    </div>
+  </section>
+
+  <!-- ============================== SITES ============================== -->
+  <section id="tab-sites" class="tab-panel">
+    <h2>Client sites</h2>
+    <div class="grid-2">
+      <form id="site-form" class="card" novalidate>
+        <h3 id="site-form-title">Add a site</h3>
+        <input type="hidden" id="site-id">
+        <label>Client name *
+          <input id="site-client" type="text" placeholder="e.g. BrightSmile Dental Clinic" required>
+        </label>
+        <label>Site name
+          <input id="site-name" type="text" placeholder="e.g. BrightSmile Dental">
+        </label>
+        <label>Site URL
+          <input id="site-url" type="text" placeholder="e.g. brightsmiledental.pk">
+        </label>
+        <label>Platform
+          <select id="site-platform"></select>
+        </label>
+        <div class="row">
+          <label>Care-plan fee / month
+            <input id="site-fee" type="text" inputmode="decimal" placeholder="e.g. 15000">
+          </label>
+          <label>Currency
+            <select id="site-currency"></select>
+          </label>
+        </div>
+        <div class="row">
+          <label>Contact name
+            <input id="site-contact" type="text" placeholder="Who receives the report?">
+          </label>
+          <label>Contact email
+            <input id="site-email" type="email" placeholder="client@example.com">
+          </label>
+        </div>
+        <fieldset>
+          <legend>Renewal dates</legend>
+          <div class="row">
+            <label>Domain
+              <input id="site-renew-domain" type="date">
+            </label>
+            <label>Hosting
+              <input id="site-renew-hosting" type="date">
+            </label>
+            <label>SSL
+              <input id="site-renew-ssl" type="date">
+            </label>
+          </div>
+        </fieldset>
+        <label>Notes (private, never in reports)
+          <textarea id="site-notes" rows="2" placeholder="Login location, registrar, anything to remember…"></textarea>
+        </label>
+        <p class="form-error" id="site-error" hidden></p>
+        <div class="actions">
+          <button type="submit" class="btn primary" id="site-submit">Add site</button>
+          <button type="button" class="btn" id="site-cancel" hidden>Cancel edit</button>
+        </div>
+      </form>
+      <div class="card">
+        <h3>Sites on care plans</h3>
+        <div id="site-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= WORK LOG ============================ -->
+  <section id="tab-worklog" class="tab-panel">
+    <h2>Work log</h2>
+    <div class="grid-2">
+      <form id="entry-form" class="card" novalidate>
+        <h3 id="entry-form-title">Log work</h3>
+        <input type="hidden" id="entry-id">
+        <label>Site *
+          <select id="entry-site"></select>
+        </label>
+        <div class="row">
+          <label>Date *
+            <input id="entry-date" type="date">
+          </label>
+          <label>Category
+            <select id="entry-category"></select>
+          </label>
+        </div>
+        <label>Title (plain English, client will read this) *
+          <input id="entry-title" type="text" placeholder="e.g. Updated WordPress core and 6 plugins">
+        </label>
+        <label>Detail (what you did and why it matters)
+          <textarea id="entry-detail" rows="3" placeholder="e.g. Security updates applied the same day they were released; site checked afterwards."></textarea>
+        </label>
+        <div class="row">
+          <label>Minutes spent
+            <input id="entry-minutes" type="number" min="0" max="1440" step="5" value="30">
+          </label>
+          <label>Status
+            <select id="entry-status">
+              <option value="done">Done</option>
+              <option value="planned">Planned</option>
+            </select>
+          </label>
+        </div>
+        <p class="form-error" id="entry-error" hidden></p>
+        <div class="actions">
+          <button type="submit" class="btn primary" id="entry-submit">Add entry</button>
+          <button type="button" class="btn" id="entry-cancel" hidden>Cancel edit</button>
+        </div>
+      </form>
+      <div class="card">
+        <h3>Entries</h3>
+        <div class="filters">
+          <label>Site <select id="filter-site"></select></label>
+          <label>Month <input id="filter-month" type="month"></label>
+          <label>Category <select id="filter-category"></select></label>
+          <label>Status
+            <select id="filter-status">
+              <option value="all">All</option>
+              <option value="done">Done</option>
+              <option value="planned">Planned</option>
+            </select>
+          </label>
+        </div>
+        <p id="entry-summary" class="muted"></p>
+        <div id="entry-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= METRICS ============================= -->
+  <section id="tab-metrics" class="tab-panel">
+    <h2>Monthly metrics</h2>
+    <p class="muted">The health numbers that go into each report: uptime, backups, updates, security scan and speed score. One set per site per month — saving again updates it.</p>
+    <div class="grid-2">
+      <form id="metrics-form" class="card" novalidate>
+        <h3>Record metrics</h3>
+        <label>Site *
+          <select id="metrics-site"></select>
+        </label>
+        <label>Month *
+          <input id="metrics-month" type="month">
+        </label>
+        <div class="row">
+          <label>Uptime %
+            <input id="metrics-uptime" type="number" min="0" max="100" step="0.01" placeholder="99.98">
+          </label>
+          <label>Backups taken
+            <input id="metrics-backups" type="number" min="0" step="1" value="30">
+          </label>
+          <label>Updates applied
+            <input id="metrics-updates" type="number" min="0" step="1" value="0">
+          </label>
+        </div>
+        <label>Security scan result
+          <select id="metrics-security"></select>
+        </label>
+        <div class="row">
+          <label>Speed score before (0–100, optional)
+            <input id="metrics-speed-before" type="number" min="0" max="100" step="1">
+          </label>
+          <label>Speed score after (0–100, optional)
+            <input id="metrics-speed-after" type="number" min="0" max="100" step="1">
+          </label>
+        </div>
+        <p class="form-error" id="metrics-error" hidden></p>
+        <div class="actions">
+          <button type="submit" class="btn primary">Save metrics</button>
+        </div>
+      </form>
+      <div class="card">
+        <h3>Saved metrics</h3>
+        <div id="metrics-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== REPORT ============================= -->
+  <section id="tab-report" class="tab-panel">
+    <h2>Report builder</h2>
+    <div class="card">
+      <div class="filters">
+        <label>Site <select id="report-site"></select></label>
+        <label>Month <input id="report-month" type="month"></label>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="report-download">⬇ Download report (HTML)</button>
+        <button class="btn" id="report-print">🖨 Print / Save as PDF</button>
+        <button class="btn" id="report-copy-email">✉ Copy email draft</button>
+      </div>
+      <p class="muted">The downloaded report is one self-contained HTML file — no JavaScript, no external files — so you can email it as an attachment or host it anywhere. Print opens the same report ready for “Save as PDF”.</p>
+      <p class="form-error" id="report-error" hidden></p>
+    </div>
+    <div class="card">
+      <h3>Live preview</h3>
+      <iframe id="report-preview" title="Report preview" sandbox=""></iframe>
+    </div>
+    <div class="card">
+      <h3>Email draft</h3>
+      <textarea id="report-email" rows="14" readonly></textarea>
+    </div>
+  </section>
+
+  <!-- =============================== DATA ============================== -->
+  <section id="tab-data" class="tab-panel">
+    <h2>Data &amp; settings</h2>
+    <div class="grid-2">
+      <form id="settings-form" class="card" novalidate>
+        <h3>Report branding</h3>
+        <label>Your business name (shown on every report)
+          <input id="settings-business" type="text" placeholder="e.g. Northgate Web Care">
+        </label>
+        <label>Accent colour
+          <input id="settings-accent" type="color" value="#1d4ed8">
+        </label>
+        <p class="form-error" id="settings-error" hidden></p>
+        <div class="actions">
+          <button type="submit" class="btn primary">Save branding</button>
+        </div>
+      </form>
+      <div class="card">
+        <h3>Your data</h3>
+        <p class="muted">Everything is stored only in this browser (localStorage). Export a backup regularly — clearing browser data would erase it.</p>
+        <div class="actions">
+          <button class="btn" id="data-export-json">⬇ Export backup (JSON)</button>
+          <label class="btn file-btn">⬆ Import backup (JSON)
+            <input id="data-import-json" type="file" accept=".json,application/json" hidden>
+          </label>
+          <button class="btn" id="data-export-csv">⬇ Export work log (CSV)</button>
+        </div>
+        <div class="actions">
+          <button class="btn" id="data-demo">Load demo data</button>
+          <button class="btn danger" id="data-clear">Clear all data</button>
+        </div>
+        <p class="muted" id="data-status"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <p>Website Care Report Builder — free &amp; open source (MIT) by
+    <a href="https://github.com/hasnaat-anjum">Hasnaat Anjum (@hasnaat-anjum)</a>.
+    Works offline; no account, no tracking, your client data stays in your browser.</p>
+</footer>
+
+<script src="js/care.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

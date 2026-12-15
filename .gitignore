@@ -1,0 +1,5 @@
+node_modules/
+*.log
+.DS_Store
+# Local-only LinkedIn banner, not part of the repo
+linkedin-banner.png

@@ -1,0 +1,341 @@
+{
+  "app": "website-care-report-builder",
+  "version": 1,
+  "settings": {
+    "businessName": "Northgate Web Care",
+    "accent": "#1d4ed8"
+  },
+  "sites": [
+    {
+      "id": "site-dental",
+      "clientName": "BrightSmile Dental Clinic",
+      "siteName": "BrightSmile Dental",
+      "url": "brightsmiledental.pk",
+      "platform": "wordpress",
+      "feeMinor": 1500000,
+      "currency": "PKR",
+      "contactName": "Dr. Ayesha Khan",
+      "contactEmail": "ayesha@brightsmiledental.pk",
+      "renewals": {
+        "domain": "2026-12-28",
+        "hosting": "2027-03-10",
+        "ssl": "2027-01-20"
+      },
+      "notes": ""
+    },
+    {
+      "id": "site-bakery",
+      "clientName": "Golden Crust Bakery",
+      "siteName": "Golden Crust Bakery",
+      "url": "goldencrust.pk",
+      "platform": "shopify",
+      "feeMinor": 850000,
+      "currency": "PKR",
+      "contactName": "Bilal Ahmed",
+      "contactEmail": "bilal@goldencrust.pk",
+      "renewals": {
+        "domain": "2027-06-15",
+        "hosting": "2027-02-01",
+        "ssl": "2027-05-30"
+      },
+      "notes": ""
+    },
+    {
+      "id": "site-law",
+      "clientName": "Hartley & Cole Solicitors",
+      "siteName": "Hartley & Cole",
+      "url": "hartleycole.co.uk",
+      "platform": "webflow",
+      "feeMinor": 12000,
+      "currency": "GBP",
+      "contactName": "Emma Hartley",
+      "contactEmail": "emma@hartleycole.co.uk",
+      "renewals": {
+        "domain": "2027-01-05",
+        "hosting": "2027-04-18",
+        "ssl": ""
+      },
+      "notes": ""
+    }
+  ],
+  "entries": [
+    {
+      "id": "e01",
+      "siteId": "site-dental",
+      "date": "2026-11-06",
+      "category": "update",
+      "title": "Updated WordPress core and plugins",
+      "detail": "Applied the latest WordPress release and updated 8 plugins. Checked the appointment form afterwards — all working.",
+      "minutes": 30,
+      "status": "done"
+    },
+    {
+      "id": "e02",
+      "siteId": "site-dental",
+      "date": "2026-11-13",
+      "category": "backup",
+      "title": "Verified off-site backups",
+      "detail": "Confirmed daily backups are stored off-site and test-restored one to be safe.",
+      "minutes": 15,
+      "status": "done"
+    },
+    {
+      "id": "e03",
+      "siteId": "site-dental",
+      "date": "2026-11-20",
+      "category": "security",
+      "title": "Security scan — all clean",
+      "detail": "Full malware and vulnerability scan. No issues found; firewall rules reviewed.",
+      "minutes": 20,
+      "status": "done"
+    },
+    {
+      "id": "e04",
+      "siteId": "site-dental",
+      "date": "2026-11-27",
+      "category": "content",
+      "title": "Added winter teeth-whitening offer",
+      "detail": "Published the seasonal offer banner and updated the services page pricing.",
+      "minutes": 30,
+      "status": "done"
+    },
+    {
+      "id": "e05",
+      "siteId": "site-bakery",
+      "date": "2026-11-05",
+      "category": "content",
+      "title": "Added 12 new products with photos",
+      "detail": "Uploaded the winter range with resized photos, prices and descriptions.",
+      "minutes": 35,
+      "status": "done"
+    },
+    {
+      "id": "e06",
+      "siteId": "site-bakery",
+      "date": "2026-11-18",
+      "category": "check",
+      "title": "Checked checkout end to end",
+      "detail": "Placed a test order and confirmed payment, confirmation email and delivery rates all work.",
+      "minutes": 15,
+      "status": "done"
+    },
+    {
+      "id": "e07",
+      "siteId": "site-law",
+      "date": "2026-11-09",
+      "category": "security",
+      "title": "Security and privacy check",
+      "detail": "Reviewed form handling and cookie notice; tightened admin access permissions.",
+      "minutes": 25,
+      "status": "done"
+    },
+    {
+      "id": "e08",
+      "siteId": "site-law",
+      "date": "2026-11-23",
+      "category": "fix",
+      "title": "Fixed mobile menu overlap",
+      "detail": "The menu covered the phone number on small screens — fixed and tested on three devices.",
+      "minutes": 40,
+      "status": "done"
+    },
+    {
+      "id": "e09",
+      "siteId": "site-dental",
+      "date": "2026-12-02",
+      "category": "update",
+      "title": "Updated WordPress core and 6 plugins",
+      "detail": "Security updates applied the same day they were released; site checked after each one.",
+      "minutes": 35,
+      "status": "done"
+    },
+    {
+      "id": "e10",
+      "siteId": "site-dental",
+      "date": "2026-12-05",
+      "category": "backup",
+      "title": "Weekly off-site backup verified",
+      "detail": "Downloaded and verified the latest backup archive so a restore is ready if ever needed.",
+      "minutes": 15,
+      "status": "done"
+    },
+    {
+      "id": "e11",
+      "siteId": "site-dental",
+      "date": "2026-12-08",
+      "category": "security",
+      "title": "Security scan — all clean",
+      "detail": "Malware scan and login audit. Blocked 14 automated login attempts this month.",
+      "minutes": 20,
+      "status": "done"
+    },
+    {
+      "id": "e12",
+      "siteId": "site-dental",
+      "date": "2026-12-11",
+      "category": "content",
+      "title": "Added holiday opening hours",
+      "detail": "Updated opening hours for the winter holidays on the contact page and Google profile link.",
+      "minutes": 25,
+      "status": "done"
+    },
+    {
+      "id": "e13",
+      "siteId": "site-bakery",
+      "date": "2026-12-03",
+      "category": "content",
+      "title": "Updated Christmas menu and prices",
+      "detail": "Published the festive menu, gift-box prices and last-order dates.",
+      "minutes": 40,
+      "status": "done"
+    },
+    {
+      "id": "e14",
+      "siteId": "site-bakery",
+      "date": "2026-12-09",
+      "category": "check",
+      "title": "Checked checkout and payment flow",
+      "detail": "Tested card and cash-on-delivery orders after the payment app update.",
+      "minutes": 20,
+      "status": "done"
+    },
+    {
+      "id": "e15",
+      "siteId": "site-bakery",
+      "date": "2026-12-12",
+      "category": "speed",
+      "title": "Compressed product photos",
+      "detail": "Reduced image sizes by about 60% with no visible quality loss — pages load noticeably faster.",
+      "minutes": 45,
+      "status": "done"
+    },
+    {
+      "id": "e16",
+      "siteId": "site-law",
+      "date": "2026-12-04",
+      "category": "fix",
+      "title": "Fixed broken contact form",
+      "detail": "Enquiries were not reaching the inbox after a spam-filter change. Fixed and confirmed with a test enquiry.",
+      "minutes": 30,
+      "status": "done"
+    },
+    {
+      "id": "e17",
+      "siteId": "site-law",
+      "date": "2026-12-10",
+      "category": "update",
+      "title": "Updated CMS and form tools",
+      "detail": "Applied platform updates and re-tested every form on the site.",
+      "minutes": 25,
+      "status": "done"
+    },
+    {
+      "id": "e18",
+      "siteId": "site-dental",
+      "date": "2026-12-05",
+      "category": "check",
+      "title": "Renew domain before expiry",
+      "detail": "Domain expires 28 December — renew for two years and confirm auto-renew is on.",
+      "minutes": 10,
+      "status": "planned"
+    },
+    {
+      "id": "e19",
+      "siteId": "site-dental",
+      "date": "2027-01-06",
+      "category": "content",
+      "title": "Add online appointment booking page",
+      "detail": "New booking page linked from the homepage, with confirmation emails.",
+      "minutes": 60,
+      "status": "planned"
+    },
+    {
+      "id": "e20",
+      "siteId": "site-bakery",
+      "date": "2027-01-08",
+      "category": "content",
+      "title": "Valentine's Day landing page",
+      "detail": "Seasonal landing page with gift-box ordering and delivery cut-off dates.",
+      "minutes": 50,
+      "status": "planned"
+    },
+    {
+      "id": "e21",
+      "siteId": "site-law",
+      "date": "2027-01-12",
+      "category": "content",
+      "title": "Publish two new case-study pages",
+      "detail": "Drafts received from Emma — format, add photos and publish.",
+      "minutes": 45,
+      "status": "planned"
+    }
+  ],
+  "metrics": [
+    {
+      "id": "m01",
+      "siteId": "site-dental",
+      "month": "2026-11",
+      "uptimePct": 99.98,
+      "backups": 30,
+      "updates": 9,
+      "security": "clean",
+      "speedBefore": 71,
+      "speedAfter": 84
+    },
+    {
+      "id": "m02",
+      "siteId": "site-dental",
+      "month": "2026-12",
+      "uptimePct": 100,
+      "backups": 14,
+      "updates": 7,
+      "security": "clean",
+      "speedBefore": 84,
+      "speedAfter": 88
+    },
+    {
+      "id": "m03",
+      "siteId": "site-bakery",
+      "month": "2026-11",
+      "uptimePct": 99.95,
+      "backups": 30,
+      "updates": 4,
+      "security": "clean",
+      "speedBefore": null,
+      "speedAfter": null
+    },
+    {
+      "id": "m04",
+      "siteId": "site-bakery",
+      "month": "2026-12",
+      "uptimePct": 99.99,
+      "backups": 13,
+      "updates": 3,
+      "security": "clean",
+      "speedBefore": 68,
+      "speedAfter": 79
+    },
+    {
+      "id": "m05",
+      "siteId": "site-law",
+      "month": "2026-11",
+      "uptimePct": 99.9,
+      "backups": 30,
+      "updates": 5,
+      "security": "clean",
+      "speedBefore": null,
+      "speedAfter": null
+    },
+    {
+      "id": "m06",
+      "siteId": "site-law",
+      "month": "2026-12",
+      "uptimePct": 99.97,
+      "backups": 14,
+      "updates": 6,
+      "security": "clean",
+      "speedBefore": null,
+      "speedAfter": null
+    }
+  ]
+}

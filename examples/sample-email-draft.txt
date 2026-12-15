@@ -1,0 +1,20 @@
+Subject: Your website care report for December 2026 — BrightSmile Dental
+
+Hi Dr. Ayesha Khan,
+
+Your December 2026 website care report is attached. The short version:
+
+- 4 maintenance tasks completed (1h 35m of care work)
+- Uptime: 100%
+- Backups taken: 14 · Updates applied: 7
+- Security scan: Clean — no issues found
+- Speed score improved from 84 to 88
+- Heads-up: your domain renews on 28 Dec 2026 — we will handle it.
+- Heads-up: your SSL certificate renews on 20 Jan 2027 — we will handle it.
+
+Planned next: Renew domain before expiry; Add online appointment booking page.
+
+Any questions, just reply to this email.
+
+Best regards,
+Northgate Web Care
